@@ -167,7 +167,8 @@ function openCart(){
   const draw=()=>{
     const L=Object.keys(cart).map(byId).filter(i=>i&&avail(i));
     const tot=L.reduce((t,i)=>t+i.price*cart[i.id],0);
-    const msg='مرحبًا '+S.name+'، أرغب بطلب:\n'+L.map(i=>'- '+i.name+' × '+cart[i.id]+' ('+money(i.price)+')').join('\n')+'\nالإجمالي: '+money(tot);
+    const det=(i,k)=>{const c=S.cats.find(x=>x.id===i.cat),m=(S.majors||[]).find(x=>x.id===mjOf(i)),lv=lvOf(i),n=cart[i.id];return (k+1)+') '+i.name+'\n'+(c?'القسم: '+c.name+'\n':'')+(m?'التخصص: '+m.name+'\n':'')+(lv?'المستوى: '+LV[+lv-1]+'\n':'')+(i.desc?'الوصف: '+i.desc+'\n':'')+'السعر: '+money(i.price)+'\nالكمية: '+n+'\nالمجموع: '+money(i.price*n)};
+    const msg='مرحبًا '+S.name+'، أرغب بطلب:\n\n'+L.map(det).join('\n\n')+'\n\nإجمالي الطلب: '+money(tot);
     box.replaceChildren(...(L.length?[...L.map(i=>h('div',{class:'row'},h('div',{class:'in'},h('b',0,i.name),h('small',0,money(i.price))),h('div',{class:'qty'},btn('−','',()=>chg(i,-1)),h('b',0,cart[i.id]),btn('+','',()=>chg(i,1))))),h('p',{class:'tot'},h('b',0,'الإجمالي: '+money(tot))),h('a',{class:'wa2',href:wa(msg),target:'_blank',rel:'noopener'},'إرسال الطلب عبر واتساب')]:[h('p',{class:'em'},'السلة فارغة')]),h('div',{class:'ac'},btn('إغلاق','',()=>{o.remove();render()})))
   };
   draw()
